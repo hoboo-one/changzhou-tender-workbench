@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.cn/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* 档案台账：米白纸面 + 铅字墨 + 档案绿 + 骑缝章朱红 */
+  --background: oklch(0.966 0.006 90);
+  --foreground: oklch(0.245 0.009 80);
+  --card: oklch(0.984 0.004 90);
+  --card-foreground: oklch(0.245 0.009 80);
+  --popover: oklch(0.99 0.004 90);
+  --popover-foreground: oklch(0.245 0.009 80);
+  --primary: oklch(0.398 0.045 155);
+  --primary-foreground: oklch(0.972 0.006 90);
+  --secondary: oklch(0.933 0.009 88);
+  --secondary-foreground: oklch(0.32 0.014 100);
+  --muted: oklch(0.941 0.008 88);
+  --muted-foreground: oklch(0.53 0.012 85);
+  --accent: oklch(0.925 0.016 82);
+  --accent-foreground: oklch(0.30 0.02 80);
+  --destructive: oklch(0.482 0.132 30);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --border: oklch(0.886 0.009 86);
+  --input: oklch(0.878 0.009 86);
+  --ring: oklch(0.398 0.045 155);
+
+  /* 业务语义色 */
+  --stamp: oklch(0.482 0.132 30);
+  --stamp-soft: oklch(0.94 0.026 34);
+  --archive: oklch(0.398 0.045 155);
+  --archive-soft: oklch(0.935 0.016 155);
+  --amber: oklch(0.62 0.115 70);
+  --amber-soft: oklch(0.945 0.032 80);
+  --radius: 0.375rem;
+  --font-sans: 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --shadow-ledger: 0 1px 2px oklch(0.245 0.009 80 / 6%),
+    0 8px 20px -12px oklch(0.245 0.009 80 / 18%);
+}
+
+.dark {
+  --background: oklch(0.208 0.008 95);
+  --foreground: oklch(0.94 0.006 90);
+  --card: oklch(0.242 0.009 95);
+  --card-foreground: oklch(0.94 0.006 90);
+  --popover: oklch(0.242 0.009 95);
+  --popover-foreground: oklch(0.94 0.006 90);
+  --primary: oklch(0.72 0.06 152);
+  --primary-foreground: oklch(0.208 0.008 95);
+  --secondary: oklch(0.30 0.010 95);
+  --secondary-foreground: oklch(0.92 0.006 90);
+  --muted: oklch(0.288 0.009 95);
+  --muted-foreground: oklch(0.70 0.010 90);
+  --accent: oklch(0.32 0.012 90);
+  --accent-foreground: oklch(0.94 0.006 90);
+  --destructive: oklch(0.62 0.15 30);
+  --destructive-foreground: oklch(0.208 0.008 95);
+  --border: oklch(0.34 0.010 95);
+  --input: oklch(0.36 0.010 95);
+  --ring: oklch(0.72 0.06 152);
+  --stamp: oklch(0.66 0.14 32);
+  --stamp-soft: oklch(0.32 0.05 32);
+  --archive: oklch(0.72 0.06 152);
+  --archive-soft: oklch(0.30 0.03 152);
+  --amber: oklch(0.76 0.11 72);
+  --amber-soft: oklch(0.34 0.04 72);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-stamp: var(--stamp);
+  --color-stamp-soft: var(--stamp-soft);
+  --color-archive: var(--archive);
+  --color-archive-soft: var(--archive-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --shadow-ledger: var(--shadow-ledger);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'tnum' on;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 纸张纹理：极低透明度的横向纤维 */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+    background-image: repeating-linear-gradient(
+      0deg,
+      oklch(0.245 0.009 80 / 1.8%) 0,
+      oklch(0.245 0.009 80 / 1.8%) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  ::selection {
+    background: var(--archive-soft);
+    color: var(--foreground);
+  }
+}
+
+@layer components {
+  /* 台账表头：大写小字 + 字距拉开 */
+  .ledger-head {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    font-weight: 500;
+  }
+
+  .serial {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* 骑缝章 */
+  .stamp-seal {
+    border: 1.5px solid var(--stamp);
+    color: var(--stamp);
+    border-radius: var(--radius);
+    transform: rotate(-2deg);
+  }
+
+  /* 单元格右侧的档案条码感装饰 */
+  .perf-line {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--border) 0,
+      var(--border) 4px,
+      transparent 4px,
+      transparent 8px
+    );
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-6deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-stamp {
+  animation: stamp-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-stamp {
+    animation: none;
+  }
+}
